@@ -1,0 +1,353 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background-color: #fafafa;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 450px;
+    perspective: 1000px;
+}
+
+.pricing-card {
+    background: white;
+    padding: 24px;
+    border-radius: 12px;
+    transform-style: preserve-3d;
+    backface-visibility: hidden;
+}
+
+/* Header */
+.header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.header-line {
+    flex: 1;
+    height: 1px;
+    background-color: #e5e7eb;
+}
+
+.header-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #FF6B9D;
+}
+
+/* Pricing Options */
+.pricing-options {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 24px;
+    padding: 1px;
+}
+
+.option-box {
+    position: relative;
+    border: 2px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    height: auto;
+    overflow: visible;
+}
+
+.option-box.selected {
+    border-color: #FF6B9D;
+    box-shadow: 0 4px 12px rgba(255, 107, 157, 0.15);
+}
+
+.option-radio {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.option-content {
+    cursor: pointer;
+    display: block;
+}
+
+.option-main {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.option-left {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-left: 28px;
+    position: relative;
+    min-height: 24px;
+    justify-content: center;
+}
+
+.option-left::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    border: 2px solid #d1d5db;
+    border-radius: 50%;
+    background: white;
+    box-sizing: border-box;
+}
+
+.option-box.selected .option-left::before {
+    border-color: #FF6B9D;
+    background: white;
+}
+
+.option-box.selected .option-left::after {
+    content: '';
+    position: absolute;
+    left: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #FF6B9D;
+}
+
+.option-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.unit-text {
+    font-size: 16px;
+    font-weight: 600;
+    color: #111827;
+}
+
+.discount-badge {
+    background: #FF6B9D;
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+
+.standard-price {
+    font-size: 12px;
+    color: #9ca3af;
+}
+
+.option-right {
+    text-align: right;
+}
+
+.price {
+    font-size: 18px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.original-price {
+    font-size: 12px;
+    color: #9ca3af;
+    text-decoration: line-through;
+}
+
+/* Most Popular Badge */
+.most-popular {
+    margin-top: 12px;
+}
+
+.popular-badge {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #FF6B9D;
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 12px;
+    white-space: nowrap;
+    z-index: 1;
+    width: auto;
+    min-width: max-content;
+}
+
+/* Expandable Content */
+.expandable-content {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    margin-top: 0;
+    padding-top: 0;
+    transform: translateY(-10px);
+    pointer-events: none;
+}
+
+.option-box.expanded .expandable-content {
+    max-height: none;
+    opacity: 1;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid #e5e7eb;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+.size-color-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 12px;
+}
+
+.header-item {
+    font-size: 14px;
+    font-weight: 600;
+    color: #111827;
+}
+
+.size-color-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 12px;
+}
+
+.row-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.row-number {
+    font-size: 14px;
+    font-weight: 600;
+    color: #111827;
+}
+
+select {
+    flex: 1;
+    padding: 8px 12px;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    font-size: 14px;
+    color: #111827;
+    background: white;
+    cursor: pointer;
+    outline: none;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23666' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 8px center;
+    padding-right: 32px;
+}
+
+select:hover {
+    border-color: #FF6B9D;
+}
+
+select:focus {
+    border-color: #FF6B9D;
+}
+
+.size-select {
+    width: 100%;
+}
+
+.color-select {
+    width: 100%;
+}
+
+/* Footer */
+.footer {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.footer-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+}
+
+.free-delivery {
+    color: #FF6B9D;
+    font-weight: 600;
+}
+
+.total {
+    font-weight: 700;
+    color: #111827;
+}
+
+.add-to-cart-btn {
+    width: 100%;
+    background: #FF6B9D;
+    color: white;
+    border: none;
+    padding: 14px 24px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: background 0.2s ease;
+}
+
+.add-to-cart-btn:hover {
+    background: #ff5089;
+}
+
+.add-to-cart-btn:active {
+    transform: scale(0.98);
+}
+
+.powered-by {
+    text-align: center;
+    font-size: 12px;
+    color: #9ca3af;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .pricing-card {
+        padding: 16px;
+    }
+    
+    .header-title {
+        font-size: 20px;
+    }
+    
+    .option-box {
+        padding: 12px;
+    }
+}
